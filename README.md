@@ -1,22 +1,27 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/1e9d6d09-a5b9-41bb-a08b-b8454513e421
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
 # i-meme
-# i-meme
+
+Strike a pose in front of your webcam and i-meme shows the meme that matches it. Built with React, Vite and MediaPipe Holistic.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and allow camera access.
+
+## How matching works
+
+1. MediaPipe gives 33 body landmarks per frame.
+2. `normalizePose` centers them on your shoulders and scales by shoulder width, so it doesn't matter where you stand or how far you are from the camera.
+3. `poseDistance` compares nose, elbows, wrists and hips with each saved pose (RMS distance). Points the camera can't see are skipped.
+4. The closest pose under the **Sensitivity** threshold wins.
+5. A stabilizer only switches after a pose holds for a few frames, so the result doesn't flicker.
+
+All of this lives in [`src/poseMatching.js`](src/poseMatching.js).
+
+## Add a meme
+
+1. Type a name and press **Record pose**, then hold the pose until the countdown ends. It is saved in your browser.
+2. To ship it with the app, press **Copy JSON** on its card, paste it into [`src/poses.js`](src/poses.js) as a new export, put the image in `public/`, and add an entry to `PRESET_MEMES` in [`src/App.jsx`](src/App.jsx).
